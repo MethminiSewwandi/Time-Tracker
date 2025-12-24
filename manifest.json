@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Web Activity Time Tracker",
+  "description": "Tracks and visualizes time spent on different websites with daily statistics.",
+  "version": "1.0.1",
+  "author": "Your Name",
+
+  "action": {
+    "default_title": "Web Activity Time Tracker",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon32.png",
+      "128": "icons/icon128.png"
+    }
+  },
+
+  "permissions": [
+    "tabs",
+    "storage",
+    "idle",
+    "alarms"
+  ],
+
+  "host_permissions": [
+    "<all_urls>"
+  ],
+
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon32.png",
+    "128": "icons/icon128.png"
+  },
+  
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Tracker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body class="light-theme">
+    <div class="app">
+        <header class="header">
+            <div class="header-left">
+                <i class="fas fa-clock logo-icon"></i>
+                <h1>Web Activity Time Tracker</h1>
+            </div>
+            <div class="header-actions">
+                <button id="theme-toggle" class="icon-button" title="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="settings-button" class="icon-button" title="Settings">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </header>
+
+        <div class="time-period-tabs">
+            <button class="period-tab active" data-period="today">Today</button>
+            <button class="period-tab" data-period="yesterday">Yesterday</button>
+            <button class="period-tab" data-period="week">This Week</button>
+        </div>
+
+        <div class="stats-summary">
+            <div class="total-time-card">
+                <div class="time-value" id="total-time">0m 0s</div>
+                <div class="time-label">Total Tracked</div>
+            </div>
+            <div class="donut-chart-container">
+                <div class="donut-chart" id="donut-chart">
+                    <div class="no-data">No data available</div>
+                </div>
+                <div class="chart-center">
+                    <div class="chart-value">0%</div>
+                    <div class="chart-label">Top Site</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="activity-controls">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search sites..." id="search-input">
+            </div>
+            <div class="sort-options">
+                <span>Sort by:</span>
+                <select id="sort-by" class="sort-select">
+                    <option value="time">Time Spent</option>
+                    <option value="alphabetical">Alphabetical</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="activity-list" id="activity-list">
+            <!-- Activity items will be populated by JavaScript -->
+        </div>
+
+        <div class="legend" id="legend">
+            <!-- Legend items will be populated by JavaScript -->
+        </div>
+
+        <div class="footer">
+            <button id="export-data" class="text-button">
+                <i class="fas fa-file-export"></i> Export Data
+            </button>
+            <div class="last-updated">
+                <i class="fas fa-sync-alt"></i> Updated just now
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <button class="close-button">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-group">
+                    <h3>Theme</h3>
+                    <div class="theme-options">
+                        <button class="theme-option" data-theme="light">
+                            <div class="theme-preview light"></div>
+                            <span>Light</span>
+                        </button>
+                        <button class="theme-option" data-theme="dark">
+                            <div class="theme-preview dark"></div>
+                            <span>Dark</span>
+                        </button>
+                        <button class="theme-option" data-theme="system">
+                            <div class="theme-preview system">
+                                <span class="half-light"></span>
+                                <span class="half-dark"></span>
+                            </div>
+                            <span>System</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="setting-group">
+                    <h3>Data</h3>
+                    <button id="clear-data" class="danger-button">
+                        <i class="fas fa-trash"></i> Clear All Data
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
+
